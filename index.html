@@ -1,194 +1,209 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="Portofolio Lalu Deyndra, web developer di Malang. Lihat proyek website, aplikasi, dan API yang saya bangun.">
-    <title>Lalu Deyndra — Web Developer</title>
-    <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-    <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <script>
-      try {
-        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-      } catch {}
-    </script>
-    <link rel="stylesheet" href="./style.css">
-    <script defer src="./script.js"></script>
-    <script defer src="./computer.js"></script>
-  </head>
-  <body>
-    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1649">
+  <title>Lalu Deyndra — Web Developer</title>
+  <meta name="description" content="Portofolio interaktif Lalu Deyndra, web developer asal Malang. Jelajahi proyek, teknologi, dan permainan Code Rush di pulau 3D.">
+  <link rel="icon" type="image/svg+xml" href="./assets/sigil.svg">
+  <link rel="preload" as="image" href="./assets/sky.webp">
+  <link rel="preload" as="font" href="./assets/fonts/fraunces.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7.5-7.5L12 21l7.5-7.5"/></symbol>
-      <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13.4A9.2 9.2 0 0 1 10.6 3a9.17 9.17 0 1 0 10.4 10.4Z"/></symbol>
-      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
-      <symbol id="world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.75"/><ellipse cx="12" cy="12" rx="4.3" ry="9.75"/><path d="M2.5 12h19"/></symbol>
-      <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
       <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.15c-3.21.7-3.88-1.36-3.88-1.36-.53-1.33-1.29-1.68-1.29-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.13-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.14v3.14c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
       <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
-      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
-      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
       <symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
       <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></symbol>
       <symbol id="refresh-icon" viewBox="0 0 24 24"><path d="M21 4v6h-6m-12 4h6m-6 6v-6m18-4A9 9 0 0 0 5 6m-2 8a9 9 0 0 0 16 4"/></symbol>
       <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
       <symbol id="plane" viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8Z M11 13 21 3"/></symbol>
       <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
-    </svg>
-    <a href="#main" class="skip" data-en="Skip to content">Langsung ke konten</a>
-    <header>
-      <div class="wrap bar">
-        <a class="logo" href="#hero" aria-label="Lalu Deyndra"><img src="./assets/mark.svg" width="55" height="36" alt=""></a>
-        <nav id="links" aria-label="Navigasi" data-label="Navigation">
-          <a href="#hero" aria-current="location" data-en="Home">Beranda</a>
-          <a href="#projects" data-en="Projects">Proyek</a>
-          <a href="#about" data-en="About">Tentang</a>
-          <a href="#stack" data-en="Stack">Teknologi</a>
-          <a class="mobile-contact" href="#contact" data-en="Contact">Kontak</a>
-        </nav>
-        <div class="actions">
-          <div class="language">
-            <button id="language" aria-haspopup="true" aria-expanded="false" aria-controls="languages" aria-label="Pilih bahasa" data-label="Choose language">
-              <svg><use href="#world"/></svg><span>ID</span><svg><use href="#chevron"/></svg>
+      <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></symbol>
+      <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5q0-1 1-1h6l2 3h8q1 0 1 1v11q0 1-1 1H4q-1 0-1-1ZM3 10h18"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+      <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5.7c-3-1-5 .7-5.7 5.2L1.4 17c-.4 3.1 2.5 4 4.2 2l2.6-3h7.6l2.6 3c1.7 2 4.6 1.1 4.2-2l-.9-6.1C21 6.4 19 4.7 16 5.7Q12 7 8 5.7ZM5.2 11h4.2M7.3 8.9v4.2M15.1 11.7h.1M18 9.5h.1"/></symbol>
+      <symbol id="note" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3ZM16 9l6 6m-6 0 6-6"/></symbol>
+      <symbol id="move" viewBox="0 0 24 24"><path d="M10 6V4a2 2 0 0 1 4 0v7m0-4a2 2 0 0 1 4 0v5m0-3a2 2 0 0 1 4 0v5a8 8 0 0 1-8 8h-1a8 8 0 0 1-6-3l-5-7c1-2 3-2 4-1l1 1V6a1.5 1.5 0 0 1 3 0v5"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+      <symbol id="token" viewBox="0 0 32 32">
+        <circle cx="16" cy="16" r="15" fill="#ffbf3e" stroke="#ffe59c" stroke-width="1.4"/>
+        <circle cx="16" cy="16" r="12" fill="#693925" stroke="none"/>
+        <path d="m11 12-4 4 4 4m10-8 4 4-4 4m-3-11-4 14" stroke="#fff4ba" stroke-width="2.5"/>
+      </symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+      <symbol id="work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 12v4"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+      <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+      <symbol id="lamp" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 22h4m-2-4v-6m-2-2 2 2 2-2"/></symbol>
+      <symbol id="boost-icon" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></symbol>
+  </svg>
+  <main id="experience">
+    <div class="sky" aria-hidden="true"><div id="stars"></div><i class="meteor"></i><i class="meteor second"></i></div>
+    <div id="horizon" aria-hidden="true"></div>
+    <div id="poster" aria-hidden="true"><div class="studio-poster"><img id="still-screen" alt=""></div></div>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="home">
+      <header>
+        <div class="brand" aria-label="Lalu Deyndra"><img src="./assets/sigil.svg" width="40" height="35" alt="">deyndra<span>.dev</span></div>
+        <button id="leave" class="room-only"><svg aria-hidden="true"><use href="#next"/></svg><span data-en="Back to island">Kembali ke pulau</span></button>
+        <div class="controls">
+          <button class="circle room-only" id="light-switch" aria-label="Lampu studio" data-label="Studio light" aria-pressed="true"><svg aria-hidden="true"><use href="#lamp"/></svg></button>
+          <button class="circle" id="audio" aria-label="Efek suara" data-label="Sound effects" aria-pressed="false"><svg aria-hidden="true"><use href="#mute"/></svg></button>
+          <button class="circle" id="language" aria-label="Switch to English">ID</button>
+        </div>
+      </header>
+      <div class="title">
+        <h1>Lalu Deyndra</h1>
+        <p>Web Developer</p>
+      </div>
+      <div class="room-only room-heading"><h2 data-en="Deyndra’s studio">Studio Deyndra</h2></div>
+      <div id="door" aria-hidden="true"></div>
+      <div class="spots">
+        <button id="enter" class="spot entrance" data-pin="-.62,3.67,1.07"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 20V4l10-2v19M15 5h4v15M12 12v1"/></svg><span data-en="Enter studio">Masuk studio</span><i></i></button>
+        <button data-open="contact" data-pin="3.65,1.56,2.59" class="spot contact"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Contact">Kontak</span><i></i></button>
+      </div>
+      <div class="room-only room-spots">
+        <button data-open="about" class="spot about"><svg aria-hidden="true"><use href="#person"/></svg><span data-en="About me">Tentang saya</span><i></i></button>
+        <button data-open="projects" class="spot projects"><svg aria-hidden="true"><use href="#folder"/></svg><span data-en="Projects">Proyek</span><i></i></button>
+        <button data-open="stack" class="spot stack"><svg aria-hidden="true"><use href="#layers"/></svg><span data-en="Tech stack">Teknologi</span><i></i></button>
+      </div>
+      <footer>
+        <div class="place">
+          <strong><svg aria-hidden="true"><use href="#work"/></svg><span data-en="Open to work">Terbuka untuk proyek</span></strong>
+          <span><svg aria-hidden="true"><use href="#pin"/></svg>Malang, ID <b>·</b> <time id="time"></time></span>
+        </div>
+        <button id="launch" class="gold"><svg aria-hidden="true"><use href="#pad"/></svg><span data-en="Play Code Rush">Main Code Rush</span><svg aria-hidden="true"><use href="#next"/></svg></button>
+        <div class="room-only monitor-controls">
+          <button id="screen-prev" class="circle" aria-label="Proyek sebelumnya" data-label="Previous project"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <span id="screen-title" aria-live="polite"></span>
+          <button id="screen-next" class="circle" aria-label="Proyek berikutnya" data-label="Next project"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+        <div id="guide">
+          <span><svg aria-hidden="true"><use href="#move"/></svg><span data-en="Drag to rotate">Seret untuk memutar</span></span>
+          <div class="zoom-controls">
+            <button id="zoom-out" aria-label="Perkecil" data-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+            <button id="zoom-in" aria-label="Perbesar" data-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+          </div>
+          <button class="circle" id="reset" data-label="Reset view" aria-label="Atur ulang kamera"><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+        </div>
+      </footer>
+    </div>
+    <div id="threshold" aria-hidden="true"></div>
+    <section id="flight" hidden aria-label="Code Rush">
+      <canvas id="flat" hidden></canvas>
+      <div class="hud">
+        <div class="points"><svg aria-hidden="true"><use href="#token"/></svg><b id="score">0</b><span id="goal">/ 15</span></div>
+        <div class="mission"><strong id="stage"></strong><div id="lives"></div></div>
+        <button class="circle" id="game-audio" aria-label="Suara permainan" data-label="Game audio" aria-pressed="false"><svg aria-hidden="true"><use href="#mute"/></svg></button>
+        <button class="circle" id="pause" aria-label="Jeda" data-label="Pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+      </div>
+      <div id="run-info"><b id="run-points"></b><span id="streak"></span></div>
+      <div id="event" role="status"></div>
+      <div class="steer"><button class="circle" id="left" aria-label="Kiri" data-label="Left"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        <button id="boost" aria-label="Aktifkan turbo" data-label="Activate boost" disabled><svg aria-hidden="true"><use href="#boost-icon"/></svg><span></span></button>
+        <button class="circle" id="right" aria-label="Kanan" data-label="Right"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
+      <div id="game-panel">
+        <div class="game-copy">
+          <span id="best"></span>
+          <h2 id="game-title">Code Rush</h2>
+          <p id="game-prompt"></p>
+          <p id="instructions" data-en="Swipe, tap the arrows, or use ← → to change lanes.">Geser, ketuk panah, atau tekan ← → untuk pindah jalur.</p>
+          <button id="start" class="gold"><svg aria-hidden="true"><use href="#play"/></svg><span></span></button>
+          <button id="endless" hidden data-en="Continue in endless mode">Lanjut tanpa batas</button>
+          <button id="exit" data-en="Back to island">Kembali ke pulau</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <main id="portfolio" hidden aria-labelledby="section-title">
+      <div class="pages">
+        <div class="bar">
+          <button id="close" class="link"><svg aria-hidden="true"><use href="#next"/></svg><span></span></button>
+          <h2 id="section-title"></h2>
+          <div class="brand"><img src="./assets/sigil.svg" width="31" height="29" alt="">deyndra<span>.dev</span></div>
+        </div>
+        <div id="content">
+          <section id="projects" hidden>
+            <div class="project-actions">
+              <button id="refresh" aria-label="Muat ulang status" data-label="Refresh statuses"><svg aria-hidden="true"><use href="#refresh-icon"/></svg> <span id="status-checked-at" role="status"></span></button>
+              <select id="filter" aria-label="Kategori" data-label="Category">
+                <option value="all" data-en="All projects">Semua proyek</option>
+                <option value="web">Web</option><option value="reader">Reader</option><option value="bot">Bot</option><option value="ai">AI / IoT</option>
+              </select>
+            </div>
+            <div class="project-intro">
+              <div><span class="project-status"></span><h3 id="project-name"></h3></div>
+              <div class="step"><button class="circle" id="prev" aria-label="Sebelumnya" data-label="Previous"><svg aria-hidden="true"><use href="#next"/></svg></button><span id="count"></span><button class="circle" id="forward" aria-label="Selanjutnya" data-label="Next"><svg aria-hidden="true"><use href="#next"/></svg></button></div>
+            </div>
+            <button class="gallery" aria-haspopup="dialog" aria-label="Perbesar tangkapan layar" data-label="Enlarge screenshot">
+              <img id="preview" draggable="false" alt="">
+              <span><svg aria-hidden="true"><use href="#search"/></svg></span>
             </button>
-            <div id="languages" hidden>
-              <button lang="id" aria-pressed="true">Indonesia</button>
-              <button lang="en" aria-pressed="false">English</button>
+            <div id="thumbs"></div>
+            <p id="description"></p>
+            <div class="tags" id="tech"></div>
+            <details><summary data-en="Key features">Fitur utama</summary><ul id="features"></ul></details>
+            <a id="visit" class="gold" target="_blank" rel="noopener noreferrer"><span data-en="Visit website">Kunjungi website</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <div id="project-list"></div>
+          </section>
+          <section id="about" hidden>
+            <img class="workspace" src="./assets/previews/workspace.webp" alt="" loading="lazy">
+            <h3 data-en="Hi, I’m Deyndra.">Halo, saya Deyndra.</h3>
+            <p data-en="I’m a web developer based in Malang, Indonesia. I build the interfaces people see and the services behind them, from page layouts to APIs and databases.">Saya web developer dari Malang. Saya mengerjakan tampilan yang kamu lihat di layar sekaligus layanan di baliknya, mulai dari API sampai struktur database.</p>
+            <p data-en="I enjoy building small details that make everyday tasks easier. In ReadNime, you can bookmark comics. In Sistem Informasi PKL, students can record their activities and teachers can review them.">Saya suka membuat fitur yang memudahkan kegiatan sehari-hari. Di ReadNime, pembaca bisa menandai komik favorit. Di Sistem Informasi PKL, siswa bisa mencatat kegiatan dan guru bisa meninjaunya.</p>
+            <div class="row"><button class="gold" data-open="projects"><span data-en="Explore projects">Lihat proyek</span><svg aria-hidden="true"><use href="#next"/></svg></button><a class="link" href="https://github.com/LaluDeyndra" rel="noopener" target="_blank"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a></div>
+          </section>
+          <section id="stack" hidden>
+            <p data-en="Choose a technology marked with an arrow to explore the projects I’ve used it in.">Pilih teknologi bertanda panah untuk melihat proyek yang menggunakannya.</p>
+            <div id="tools"></div>
+          </section>
+          <section id="contact" hidden>
+            <p data-en="Have a project in mind? Tell me what you’d like to build.">Punya ide proyek? Ceritakan apa yang ingin kamu buat.</p>
+            <div class="email-line"><a href="mailto:laludeyndrafavian@gmail.com">laludeyndrafavian@gmail.com</a><button class="circle" id="copy-email" aria-label="Salin email" data-label="Copy email"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+            <div class="row">
+              <a class="link" target="_blank" rel="noopener" href="https://wa.me/6281359108149">WhatsApp <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="link" target="_blank" rel="noopener" href="https://www.instagram.com/laludeyndrafavian">Instagram <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
-          </div>
-          <button id="theme" class="icon" aria-label="Mode gelap" data-label="Dark mode" aria-pressed="false"><svg><use href="#moon"/></svg></button>
-          <a href="#contact" class="button small"><span data-en="Get in touch">Hubungi saya</span><svg><use href="#arrow"/></svg></a>
-          <button id="menu-toggle" class="icon" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+            <form id="contact-form">
+              <label><span data-en="Full name">Nama lengkap</span><input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+              <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+\..+"></label>
+              <label><span data-en="Subject">Subjek</span><input name="subject" required maxlength="150" pattern=".*\S.*"></label>
+              <label><span data-en="Message">Pesan</span><textarea rows="4" name="message" required maxlength="5000"></textarea></label>
+              <button class="gold" type="submit"><span data-en="Send message">Kirim pesan</span><svg aria-hidden="true"><use href="#plane"/></svg></button>
+              <p role="status"></p>
+            </form>
+            <div id="feedback" role="status"></div>
+          </section>
         </div>
       </div>
-    </header>
-
-    <main id="main" class="wrap">
-      <section id="hero" aria-labelledby="name">
-        <div class="intro">
-          <div class="availability"><span class="dot"></span><span data-en="Available for new projects">Terbuka untuk proyek baru</span></div>
-          <h1 id="name">Lalu Deyndra<span>.</span></h1>
-          <p class="role">Web Developer<span aria-hidden="true">_</span></p>
-          <p class="description" data-en="I build websites, web apps, and APIs that are fast, easy to use, and built to last.">Saya membangun website, aplikasi web, dan API yang cepat, rapi, dan nyaman digunakan.</p>
-          <div class="buttons">
-            <a class="button accent" href="#projects"><span data-en="View projects">Lihat proyek</span><svg><use href="#down"/></svg></a>
-            <a class="button outline" href="https://github.com/LaluDeyndra" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg>GitHub</a>
-          </div>
-          <div class="location">
-            <svg><use href="#pin"/></svg>Malang, Indonesia<i></i>
-            <svg><use href="#clock"/></svg><time id="local-time">WIB</time>
-          </div>
-        </div>
-        <div class="studio">
-          <button id="computer" aria-label="Klik untuk mengubah ekspresi komputer, seret untuk memutarnya" data-label="Click to change the computer's expression, drag to rotate">
-            <img src="./assets/img/computer.webp" width="1160" height="1000" alt="" fetchpriority="high">
-            <canvas hidden aria-hidden="true"></canvas>
-          </button>
-          <svg class="sparks" viewBox="0 0 70 65" aria-hidden="true"><path d="M53 26Q49 15 48 5M37 38 14 20M31 54Q17 53 6 56"/></svg>
-          <div class="hint" aria-hidden="true">
-            <span data-en="Click me!">Klik aku!</span>
-            <svg viewBox="0 0 88 64"><path d="M78 2C91 33 52 57 47 36 42 17 82 32 22 54L6 58m9-15L5 58q7-1 18 2"/></svg>
-          </div>
-        </div>
-      </section>
-      <section id="projects" class="section" aria-labelledby="project-title">
-        <div class="project-heading">
-          <h2 id="project-title"><span data-en="Selected work">Proyek pilihan</span><em>.</em></h2>
-          <div class="project-controls">
-            <div class="filters" role="group" aria-label="Kategori proyek" data-label="Project categories">
-              <button data-filter="all" aria-pressed="true" data-en="All">Semua</button>
-              <button data-filter="web" aria-pressed="false">Web</button>
-              <button data-filter="reader" aria-pressed="false">Reader</button>
-              <button data-filter="bot" aria-pressed="false">Bot</button>
-              <button data-filter="ai" aria-pressed="false">AI / IoT</button>
-            </div>
-            <div class="slider-buttons">
-              <button class="icon" id="prev" aria-controls="cards" aria-label="Proyek sebelumnya" data-label="Previous project" disabled><svg><use href="#next"/></svg></button>
-              <button class="icon" id="next-slide" aria-controls="cards" aria-label="Proyek berikutnya" data-label="Next project"><svg><use href="#next"/></svg></button>
-            </div>
-          </div>
-        </div>
-        <button id="tech-filter" hidden><span></span><svg><use href="#x"/></svg></button>
-        <div id="cards" role="region" aria-labelledby="project-title" tabindex="0"></div>
-        <div class="track" aria-hidden="true"><span></span></div>
-        <div class="project-foot">
-          <button id="refresh" aria-label="Muat ulang status proyek" data-label="Refresh project statuses">
-            <svg><use href="#refresh-icon"/></svg><span id="status-checked-at" aria-live="polite"></span>
-          </button>
-          <a class="text-link" href="https://github.com/LaluDeyndra?tab=repositories" target="_blank" rel="noopener noreferrer"><span data-en="All repositories">Semua repositori</span><svg><use href="#arrow"/></svg></a>
-        </div>
-      </section>
-
-      <section id="about" class="section split">
-        <div class="desk-frame"><img class="desk" loading="lazy" src="./assets/previews/workspace.webp" alt="Meja kerja Lalu Deyndra" width="980" height="735"></div>
-        <div>
-          <h2><span data-en="About me">Tentang saya</span><em>.</em></h2>
-          <p data-en="I'm Deyndra, a web developer based in Malang, Indonesia. I work on both sides of an app, from its database and API to the details you see on screen.">Saya Deyndra, web developer dari Malang. Saya mengerjakan aplikasi dari dua sisi, mulai dari struktur database dan API sampai detail tampilan di layar.</p>
-          <p data-en="I like working out small details that make a difference, like keeping your place in a comic or making daily attendance easier for students.">Saya suka mengulik hal kecil yang terasa saat dipakai, seperti menyimpan posisi terakhir membaca komik atau memudahkan siswa mengisi absensi harian.</p>
-          <a href="#contact" class="text-link"><span data-en="Let's talk">Mari ngobrol</span><svg><use href="#arrow"/></svg></a>
-        </div>
-      </section>
-      <section id="stack" class="section split">
-        <div>
-          <h2><span data-en="Tech stack">Teknologi</span><em>.</em></h2>
-          <p data-en="Select a technology marked with an arrow to see the projects that use it.">Pilih teknologi bertanda panah untuk melihat proyek yang menggunakannya.</p>
-        </div>
-        <div id="technologies"></div>
-      </section>
-      <section id="contact" class="section split">
-        <div>
-          <h2><span data-en="Let's talk">Mari ngobrol</span><em>.</em></h2>
-          <p data-en="Have a project in mind or a question about my work? Send me a message.">Punya ide proyek atau pertanyaan tentang karya saya? Kirim pesan lewat formulir ini atau hubungi saya langsung.</p>
-          <div class="email-line">
-            <a href="mailto:laludeyndrafavian@gmail.com">laludeyndrafavian@gmail.com</a>
-            <button class="icon" id="copy-email" aria-label="Salin email" data-label="Copy email"><svg><use href="#copy"/></svg></button>
-          </div>
-          <div class="social">
-            <a class="text-link" href="https://wa.me/6281359108149" target="_blank" rel="noopener noreferrer">WhatsApp<svg><use href="#arrow"/></svg></a>
-            <a class="text-link" href="https://www.instagram.com/laludeyndrafavian" target="_blank" rel="noopener noreferrer">Instagram<svg><use href="#arrow"/></svg></a>
-          </div>
-        </div>
-        <form id="contact-form">
-          <label><span data-en="Full name">Nama lengkap</span><input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
-          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254" pattern=".+@.+\..+"></label>
-          <label><span data-en="Subject">Subjek</span><input name="subject" required maxlength="150" pattern=".*\S.*"></label>
-          <label><span data-en="Message">Pesan</span><textarea rows="4" name="message" required maxlength="5000"></textarea></label>
-          <button class="button accent" type="submit"><span data-en="Send message">Kirim pesan</span><svg><use href="#plane"/></svg></button>
-          <p role="status"></p>
-        </form>
-      </section>
-    </main>
-    <footer class="wrap">
-      <span>© <span id="year"></span> Lalu Deyndra</span>
-      <button id="quick"><svg><use href="#search"/></svg><span data-en="Quick search">Pencarian cepat</span><kbd>Ctrl K</kbd></button>
-      <a href="#hero" class="text-link"><span data-en="Back to top">Ke atas</span><svg><use href="#down"/></svg></a>
-    </footer>
-
-    <dialog id="detail" aria-labelledby="detail-title">
-      <div class="dialog-head">
-        <div class="project-status"></div>
-        <button class="icon close" aria-label="Tutup" data-label="Close" autofocus><svg><use href="#x"/></svg></button>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <strong id="viewer-title"></strong>
+      <button class="circle" id="viewer-close" aria-label="Tutup gambar" data-label="Close image" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div id="image-stage"><img id="enlarged" draggable="false" alt=""></div>
+    <div class="viewer-bar">
+      <div class="viewer-step">
+        <button class="circle" id="shot-prev" aria-label="Gambar sebelumnya" data-label="Previous image"><svg aria-hidden="true"><use href="#next"/></svg></button>
+        <span id="shot-number" aria-live="polite"></span>
+        <button class="circle" id="shot-next" aria-label="Gambar berikutnya" data-label="Next image"><svg aria-hidden="true"><use href="#next"/></svg></button>
       </div>
-      <div class="dialog-body">
-        <h2 id="detail-title"></h2>
-        <p id="detail-copy"></p>
-        <div class="gallery"><img id="preview" alt=""></div>
-        <div id="thumbs"></div>
-        <h3 data-en="Key features">Fitur utama</h3>
-        <ul id="features"></ul>
-        <h3 data-en="Tech stack">Teknologi</h3>
-        <div id="tech"></div>
-        <a class="button accent" id="visit" target="_blank" rel="noopener noreferrer"><span data-en="Visit website">Kunjungi website</span><svg><use href="#arrow"/></svg></a>
+      <div class="viewer-scale">
+        <button class="circle" id="shot-out" aria-label="Perkecil gambar" data-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+        <button id="shot-reset" aria-label="Sesuaikan gambar" data-label="Fit image">100%</button>
+        <button class="circle" id="shot-in" aria-label="Perbesar gambar" data-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
       </div>
-    </dialog>
-    <dialog id="finder" aria-label="Pencarian cepat" data-label="Quick search">
-      <div class="dialog-head">
-        <svg><use href="#search"/></svg>
-        <input type="search" autofocus placeholder="Cari halaman atau proyek…" aria-label="Cari" data-label="Search">
-        <button class="icon close" aria-label="Tutup" data-label="Close"><svg><use href="#x"/></svg></button>
-      </div>
-      <div id="results"></div>
-    </dialog>
-    <div id="feedback" role="status"></div>
-  </body>
+    </div>
+  </dialog>
+</body>
 </html>
