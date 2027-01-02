@@ -77,6 +77,9 @@ function blossom(g,x,z,h,colors) {
 
 function studio(g,lights) {
   const h=group(g,.04,0,-1.18,-.23);
+  // The view through the windows follows the switches in the studio.
+  const entry=group(g.parent,h.position.x,0,h.position.z,h.rotation.y);
+  const windows=group(entry),editors=group(entry);
   const tile=['#bf3941','#d34b42','#df523e','#b33341','#e46340'];
   const wall='#ffce85';
   box(h,slate,0,.23,0,4.8,.46,3.37);
@@ -90,7 +93,8 @@ function studio(g,lights) {
     for(let j=0;j<3;j++){
       const z=(j-1)*.87;
       box(h,beam,side*2.321,1.42,z,.112,1.169,.76);
-      box(h,'#ffb43e',side*2.39,1.42,z,.04,1.012,.61,true);
+      box(h,'#37375b',side*2.39,1.42,z,.033,1.012,.61,true);
+      box(windows,'#ffb43e',side*2.39,1.42,z,.04,1.012,.61,true);
       box(h,wood,side*2.422,1.62,z,.054,.062,.69);
       box(h,wood,side*2.422,1.42,z,.054,1.06,.056);
     }
@@ -124,16 +128,19 @@ function studio(g,lights) {
   box(h,slate,1.43,4.69,-.68,.47,.09,.45);
   // Bay window with two illuminated code editors.
   box(h,wood,-.628,1.522,1.673,2.866,1.687,.237);
-  box(h,'#ff9837',-.628,1.53,1.804,2.616,1.409,.064,true);
+  box(h,'#37375b',-.628,1.53,1.804,2.616,1.409,.056,true);
+  box(windows,'#ff9837',-.628,1.53,1.804,2.616,1.409,.064,true);
   box(h,beam,-.628,1.37,1.85,2.46,1.047,.045);
   for(let i=0;i<6;i++) box(h,wood,-1.877+i*.49,2.108,1.867,.044,.298,.087);
   for(const x of [-1.199,-.093]){
     const monitor=group(h,x,1.36,1.952,x<-1?.09:-.09);
     box(monitor,'#232445',0,0,0,1.017,.684,.105);
-    box(monitor,'#152145',0,0,.059,.941,.577,.031,true);
+    box(monitor,'#0c1021',0,0,.059,.941,.577,.022,true);
+    const display=group(editors,x,1.36,1.952,monitor.rotation.y);
+    box(display,'#152145',0,0,.059,.941,.577,.031,true);
     for(let j=0;j<6;j++) {
       const w=range(.24,.58);
-      box(monitor,choose(['#65efff','#eeddfd','#f982b3','#f8d884']),w/2-.382+(j%3)*.06,.204-j*.08,.081,w,.031,.012,true);
+      box(display,choose(['#65efff','#eeddfd','#f982b3','#f8d884']),w/2-.382+(j%3)*.06,.204-j*.08,.081,w,.031,.012,true);
     }
     box(monitor,'#2e2542',0,-.382,0,.074,.154,.067);
   }
@@ -142,7 +149,6 @@ function studio(g,lights) {
   cylinder(h,'#ffe6aa',.514,1.09,2.015,.093,.078,.16,9);
   box(h,beam,1.445,1.348,1.71,1.126,1.99,.218);
   // Keep the doorway separate from the baked house for animation and picking.
-  const entry=group(g.parent,h.position.x,0,h.position.z,h.rotation.y);
   const opening=group(entry,1.445,1.333,1.833);
   box(opening,'#fffde0',0,0,0,.944,1.892,.026,true);
   bake(opening);
@@ -172,7 +178,7 @@ function studio(g,lights) {
     cylinder(h,wood,x,.599,2.21,.236,.166,.44,8);
     bush(h,x,.82,2.21,.414);
   }
-  return {door,opening,pool};
+  return {door,opening,pool,windows:bake(windows),editors:bake(editors)};
 }
 
 function mill(g) {

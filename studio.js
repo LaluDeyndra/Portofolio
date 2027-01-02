@@ -203,9 +203,9 @@ function mouse(g){
     return [x,.054,z];
   }),.009,true);
 }
-function tower(g,glow,shadow,scene){
+function tower(scene,glow,shadow,displays){
   // A freestanding tower with separate feet, glass side, internals and fan frames.
-  const pc=group(g,3.86,.063,-1.925);
+  const pc=group(scene,3.86,.063,-1.925),leds=group(pc);
   for(const x of [-.32,.32])for(const z of [-.55,.55])
     cylinder(pc,ink,x,.063,z,.086,.104,.126,10);
   box(pc,black,0,1.032,0,.971,1.843,1.622);
@@ -215,14 +215,15 @@ function tower(g,glow,shadow,scene){
   for(const z of [-.63,.604])for(const y of [.487,1.742])
     cylinder(pc,'#748bab',.507,y,z,.024,.024,.017,10).rotation.z=Math.PI/2;
   box(pc,'#445579',.508,1.32,-.271,.016,.624,.52);
-  for(let i=0;i<3;i++)box(pc,i===0?'#7963ed':'#729cf6',.52,1.325,.089+.094*i,.012,.497,.046,true);
+  for(let i=0;i<3;i++)box(leds,i===0?'#7963ed':'#729cf6',.52,1.325,.089+.094*i,.012,.497,.046,true);
   box(pc,ink,.517,.858,-.02,.04,.227,1.045);
-  box(pc,'#57bffb',.545,.842,-.126,.014,.033,.775,true);
+  box(leds,'#57bffb',.545,.842,-.126,.014,.033,.775,true);
   for(let j=0;j<9;j++)box(pc,'#15182e',0,1.978,-.595+.117*j,.674,.01,.06);
-  const rotors=[];
+  const rotors=[],halos=[];
   for(const y of [.612,1.381]){
     cylinder(pc,'#324971',0,y,.823,.37,.37,.064,28).rotation.x=Math.PI/2;
-    torus(pc,'#64e8ff',0,y,.864,.321,.03,true);
+    torus(pc,'#353854',0,y,.863,.321,.029);
+    torus(leds,'#64e8ff',0,y,.864,.321,.03,true);
     cylinder(pc,ink,0,y,.837,.286,.286,.072,24).rotation.x=Math.PI/2;
     const rotor=group(scene,pc.position.x,pc.position.y+y,pc.position.z+.881);
     for(let j=0;j<8;j++){
@@ -232,15 +233,17 @@ function tower(g,glow,shadow,scene){
     }
     rotors.push(bake(rotor));
     cylinder(pc,'#82d4ee',0,y,.884,.081,.081,.031,16).rotation.x=Math.PI/2;
-    glow(3.86,y+.063,-.972,1.15,'#1678f1',.62);
+    halos.push(glow(3.86,y+.063,-.972,1.15,'#1678f1',.62));
   }
   for(let i=0;i<2;i++)box(pc,'#98aac9',-.275+i*.108,1.838,.825,.066,.026,.027);
-  oval(pc,'#bcfcff',.32,1.839,.826,.048,.048,.022,true);
+  oval(pc,'#ffa44d',.32,1.839,.825,.043,.043,.021,true);
+  oval(leds,'#bcfcff',.32,1.839,.826,.048,.048,.022,true);
   shadow(3.86,-1.925,1.972,2.46);
-  return rotors;
+  displays.attach(leds);
+  return {pc:bake(pc),rotors,halos};
 }
 
-function desk(g,screen,lampBulb,shadow){
+function desk(g,screen,lampBulb,shadow,displays){
   const y=1.574;
   box(g,walnut,-.158,1.406,-2.008,6.218,.142,1.957);
   box(g,'#e49960',-.158,1.519,-2.008,6.32,.146,2.026);
@@ -263,20 +266,24 @@ function desk(g,screen,lampBulb,shadow){
       screen.position.copy(monitor.localToWorld(new T.Vector3(0,.027,.099)));
       monitor.getWorldQuaternion(screen.quaternion);
     }
-    box(monitor,'#111d38',0,.027,.08,2.123,1.193,.021,true);
-    box(monitor,'#61ffe4',1.018,-.621,.081,.075,.019,.015,true);
+    // Leave dark glass in the bezel when the PC is asleep.
+    box(monitor,'#0c1021',0,.027,.075,2.126,1.196,.008,true);
+    const panel=group(monitor);
+    box(panel,'#111d38',0,.027,.08,2.123,1.193,.021,true);
+    box(panel,'#61ffe4',1.018,-.621,.081,.075,.019,.015,true);
     if(x<0){
-      box(monitor,'#284571',-.849,.023,.101,.403,1.18,.02,true);
+      box(panel,'#284571',-.849,.023,.101,.403,1.18,.02,true);
       for(let j=0;j<12;j++){
         const w=.246+rnd()*.154;
-        box(monitor,'#98b7de',-.847,.464-j*.078,.12,w,.021,.02,true);
+        box(panel,'#98b7de',-.847,.464-j*.078,.12,w,.021,.02,true);
       }
       for(let j=0;j<14;j++){
         const w=.331+rnd()*.615;
-        box(monitor,choose(['#72effb','#ed85c5','#ecba63','#adabff','#8bf5be']),-.6+w/2+(j%4)*.086,.544-j*.078,.116,w,.034,.012,true);
-        box(monitor,'#9d8cfa',-.561+(j%4)*.086,.544-j*.078,.132,.108,.035,.016,true);
+        box(panel,choose(['#72effb','#ed85c5','#ecba63','#adabff','#8bf5be']),-.6+w/2+(j%4)*.086,.544-j*.078,.116,w,.034,.012,true);
+        box(panel,'#9d8cfa',-.561+(j%4)*.086,.544-j*.078,.132,.108,.035,.016,true);
       }
     }
+    displays.attach(panel);
   }
   // Mechanical keyboard and mouse.
   box(g,ink,.302,y+.04,-1.599,3.338,.029,.903);
@@ -403,7 +410,9 @@ function curledCat(root){
     });
   }
   bake(body);
-  oval(cat,cream,-.241,.107,.25,.432,.217,.32);
+  const chest=group(cat);
+  oval(chest,cream,-.241,.107,.25,.432,.217,.32);
+  bake(chest);
   const head=group(cat,-.409,.331,.178,.178);
   head.rotation.x=-.146;
   oval(head,fur,0,.012,0,.44,.383,.379);
@@ -415,38 +424,100 @@ function curledCat(root){
       return [x,.012+.388*length*Math.sin(a),.384*length*Math.cos(a)];
     });
   }
+  const closed=group(head),eyes=group(head),paws=[];
   for(const s of [-1,1]){
     oval(head,cream,s*.109,-.108,.319,.144,.107,.082);
     oval(head,'#f57862',s*.283,-.066,.282,.06,.026,.017);
-    curve(head,ink,[[s*.078,.025,.38],[s*.16,.001,.354],[s*.227,.009,.325],[s*.274,.046,.289]],.019);
+    oval(eyes,ink,s*.166,.027,.353,.062,.084,.033);
+    oval(eyes,'#fffaf0',s*.166-.016,.057,.386,.017,.021,.01,true);
+    curve(closed,ink,[[s*.078,.025,.38],[s*.16,.001,.354],[s*.227,.009,.325],[s*.274,.046,.289]],.019);
     curve(head,walnut,[[0,-.089,.4],[s*.043,-.127,.407],[s*.089,-.119,.406]],.009);
     for(const i of [-1,1])curve(head,cream,[[s*.191,-.109+i*.029,.383],[s*.322,-.11+i*.04,.39],[s*.514,-.1+i*.071,.334]],.006);
     const paw=group(cat,-.417+s*.159,.083,.505);
+    paws.push(paw);
     oval(paw,cream,0,0,0,.151,.098,.153);
     for(const i of [-1,1])oval(paw,'#dc9260',.042*i,-.009,.148,.007,.026,.005);
   }
   oval(head,'#953d3b',0,-.067,.41,.051,.034,.034);
-  bake(cat);
+  // Bake only the rigid pieces. The ears and eyes now travel with the head.
+  head.remove(closed,eyes);
+  bake(head);
+  head.add(bake(closed),bake(eyes));
+  eyes.visible=false;
+  for(const paw of paws)bake(paw);
+  // A short foreleg connects the raised paw to the chest during a wave.
+  const leg=group(cat,-.487,.103,.407);
+  oval(leg,cream,0,.5,0,.105,.57,.098);
+  bake(leg);
+  const shoulderUp=new T.Vector3(0,1,0),reachVector=new T.Vector3();
   const ears=[-1,1].map(s=>{
-    const ear=group(cat,-.41+s*.26,.539,.111-s*.046,.178);
+    const ear=group(head,s*.26,.218,-.036);
     cylinder(ear,fur,0,.086,0,.025,.204,.359,8);
     tri(ear,'#fa8575',[-.12,.013,.162],[.117,.013,.162],[0,.218,.071]);
     ear.rotation.z=s*-.365;
     return bake(ear);
   });
-  const tail=group(cat);
+  const yawn=group(head);
+  oval(yawn,'#752d3c',0,-.154,.405,.051,.068,.022);
+  bake(yawn);
+  yawn.visible=false;
+  const tail=group(cat,.727,.196,-.042);
+  const stripes=group(tail,-.727,-.196,.042);
   const path=new T.CatmullRomCurve3([[.727,.196,-.042],[.821,.19,.244],[.641,.155,.44],[.302,.133,.583],[-.016,.11,.582]].map(p=>new T.Vector3(...p)));
   const parts=[0,.255,.36,.503,.606,.738,.818,1];
   for(let i=1;i<parts.length;i++){
     const points=Array.from({length:5},(_,j)=>path.getPointAt(T.MathUtils.lerp(parts[i-1],parts[i],j/4)).toArray());
-    curve(tail,i===7?cream:i%2?fur:tabby,points,.118);
+    curve(stripes,i===7?cream:i%2?fur:tabby,points,.118);
   }
-  oval(tail,cream,-.017,.11,.582,.119,.118,.117);
+  oval(stripes,cream,-.017,.11,.582,.119,.118,.117);
   bake(tail);
-  return t=>{
-    body.scale.y=1+.046*Math.sin(t*2.17);
-    ears[1].rotation.z=-.365+.216*Math.sin(t*16)*Math.pow(Math.max(0,Math.cos(t*.912)),32);
-    tail.rotation.y=.049*Math.sin(t*1.53);
+  let action='',elapsed=0;
+  return {
+    bed,
+    react(name){
+      action=name;
+      elapsed=0;
+    },
+    animate(t,dt,low){
+      if(low)action='';
+      elapsed+=dt;
+      const f=action?elapsed/2.1:0;
+      if(f>=1)action='';
+      // Ease into the pose, hold it, then settle back onto the cushion.
+      const pose=action?T.MathUtils.smoothstep(f,0,.19)*(1-T.MathUtils.smoothstep(f,.63,1)):0;
+      const beat=pose*Math.sin(f*TAU*3);
+      const wave=action==='wave',rub=action==='rub',knead=action==='knead';
+      const look=action==='look',sleep=action==='sleep',stretch=action==='yawn';
+      const lift=pose*(sleep?-.042:knead?.092:stretch?.243:.194);
+      body.scale.y=1+.046*Math.sin(t*2.17)+lift*.52+(knead?.063*beat:0);
+      chest.scale.y=1+lift*1.67;
+      head.position.y=.331+lift+(rub||knead?.046*beat:0);
+      head.position.x=-.409+(rub?.105*beat:0);
+      head.rotation.x=-.146-pose*(stretch?.61:sleep?-.18:look?.39:.21);
+      head.rotation.y=.178+(look?-.95:wave?.4:.18)*pose;
+      head.rotation.z=(wave?.26:look?-.18:0)*pose+(rub?.35*beat:0);
+      eyes.visible=(wave||look)&&pose>.32&&Math.abs(f-.46)>.025;
+      closed.visible=!eyes.visible;
+      yawn.visible=stretch&&pose>.43;
+      ears[0].rotation.z=.365+beat*.18;
+      ears[1].rotation.z=-.365+.216*Math.sin(t*16)*Math.max(0,Math.cos(t*.912))**32-beat*.22;
+      tail.rotation.y=.049*Math.sin(t*1.53)+.12*beat;
+      tail.rotation.z=-(pose+beat*.6)*(sleep?.055:.24);
+      paws.forEach((paw,i)=>{
+        const reach=(knead?.12*(pose+(i?beat:-beat)):stretch?.19*pose:0);
+        const raise=wave&&!i?pose:0;
+        paw.position.x=-.417+(i?1:-1)*.159-raise*.242-(i?0:beat*raise*.104);
+        paw.position.y=.083+raise*.36+reach*.23;
+        paw.position.z=.505+reach+raise*.15;
+        paw.rotation.z=raise*.35;
+      });
+      leg.visible=wave&&pose>.01;
+      if(leg.visible){
+        reachVector.subVectors(paws[0].position,leg.position);
+        leg.scale.y=reachVector.length();
+        leg.quaternion.setFromUnitVectors(shoulderUp,reachVector.normalize());
+      }
+    }
   };
 }
 
@@ -506,11 +577,14 @@ export function createStudio(soft,refresh,shadowSize){
   const screen=new T.Mesh(new T.PlaneGeometry(2.126,1.196),new T.MeshBasicMaterial());
   const lampBulb=new T.Mesh(new T.CylinderGeometry(.374,.374,.028,24),new T.MeshBasicMaterial({color:bulb}));
   walls(body,glow);
-  desk(body,screen,lampBulb,shadow);
-  const fans=tower(body,glow,shadow,scene);
+  const displays=group(scene);
+  desk(body,screen,lampBulb,shadow,displays);
+  const {pc,rotors,halos}=tower(scene,glow,shadow,displays);
+  bake(displays);
+  displays.add(screen);
   furniture(body,shadow);
   bake(body);
-  const purr=curledCat(scene);
+  const cat=curledCat(scene);
   shadow(1.933,1.54,3.524,2.914);
   const steam=coffeeSteam(scene);
   const loader=new T.TextureLoader(), cache=new Map();
@@ -522,10 +596,18 @@ export function createStudio(soft,refresh,shadowSize){
     }
     return cache.get(url);
   }
-  const windowPane=new T.Mesh(new T.PlaneGeometry(4.384,3.122),new T.MeshBasicMaterial({map:picture('./assets/sky.webp')}));
+  // Use a small, aspect-correct view of the outside panorama in the window.
+  const outside=document.getElementById('dusk');
+  const pane=document.createElement('canvas');
+  pane.width=560;pane.height=400;
+  const w=Math.min(outside.width,outside.height*1.4),h=w/1.4;
+  pane.getContext('2d').drawImage(outside,(outside.width-w)/2,(outside.height-h)*.87,w,h,0,0,560,400);
+  const panorama=new T.CanvasTexture(pane);
+  panorama.colorSpace=T.SRGBColorSpace;
+  const windowPane=new T.Mesh(new T.PlaneGeometry(4.384,3.122),new T.MeshBasicMaterial({map:panorama}));
   windowPane.position.set(-4.578,3.387,.226);
   windowPane.rotation.y=Math.PI/2;
-  scene.add(screen,windowPane,lampBulb);
+  scene.add(windowPane,lampBulb);
   const sky=new T.HemisphereLight(0xaabaff,0x9c74bb,1.12);
   const dusk=new T.DirectionalLight(0xffb276,1.85);
   dusk.position.set(-2.6,8,5.5);
@@ -544,8 +626,26 @@ export function createStudio(soft,refresh,shadowSize){
   sideLamp.position.set(3.12,2.758,1.112);
   const halo=glow(-2.219,2.63,-1.732,1.77,'#ff9a29',.87);
   scene.add(sky,dusk,moon,computer,deskLamp,sideLamp);
+  let powered=true,spin=1;
+  const targets=[pc,cat.bed];
   return {
     scene,
+    hit(ray){
+      const hit=ray.intersectObjects(targets,true)[0];
+      if(!hit)return null;
+      // At sharp angles a plant or a chair may cover part of the target.
+      const front=ray.intersectObject(body,true)[0];
+      if(front&&front.distance<hit.distance)return null;
+      return hit.object.parent===pc?'pc-switch':'pet-cat';
+    },
+    react:cat.react,
+    power(on){
+      powered=on;
+      displays.visible=on;
+      computer.intensity=on?4:0;
+      for(const halo of halos)halo.visible=on;
+      refresh();
+    },
     light(on){
       dusk.intensity=on?1.85:.17;
       deskLamp.intensity=on?5:0;
@@ -560,9 +660,11 @@ export function createStudio(soft,refresh,shadowSize){
       screen.material.needsUpdate=true;
       refresh();
     },
-    animate(t){
-      for(const fan of fans)fan.rotation.z=-t*4.6;
-      purr(t);
+    animate(t,dt,low){
+      // Let the rotors coast to a stop independently of the LEDs.
+      spin=low?Number(powered):T.MathUtils.damp(spin,Number(powered),powered?7:3.8,dt);
+      if(!low&&spin>.01)for(const fan of rotors)fan.rotation.z-=dt*spin*4.6;
+      cat.animate(t,dt,low);
       steam(t);
     }
   };

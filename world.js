@@ -37,7 +37,7 @@ export function createWorld(canvas,placeStudioMarkers) {
   renderer.shadowMap.autoUpdate=false;
   renderer.shadowMap.needsUpdate=true;
   const scene=new T.Scene(), camera=new T.OrthographicCamera(-8,8,5,-5,.01,150);
-  const island=group(scene), {fan,lights,door,opening,pool,terrain}=buildIsland(island);
+  const island=group(scene), {fan,lights,door,opening,pool,terrain,windows,editors}=buildIsland(island);
   const rand=randomSource(42);
   const soft=softDot();
   function sprite(parent,color,size,x,y,z,opacity=1,glow=true) {
@@ -64,7 +64,7 @@ export function createWorld(canvas,placeStudioMarkers) {
   const doorPos=vec();
   let inside=false, room, approach=0, overDoor=false;
   const pointers=new Map();
-  let pinch, entering=false, doorPress=false;
+  let pinch, entering=false, pressed=null, hovered=null;
   illuminate(scene);
   const smoke=Array.from({length:8},(_,i)=>sprite(island,'#f6dbef',.5,1,5,-2,.5,false));
   const waterfall=Array.from({length:48},(_,i)=>sprite(island,'#8bdfff',.2,-2.803+rand()*1.46,0,4.83+rand()*.061,.8));
@@ -136,7 +136,7 @@ export function createWorld(canvas,placeStudioMarkers) {
     camera.updateMatrixWorld();
     if(inside) {
       placeStudioMarkers(width,height,u,zoom,width/2+offsetX,height/2+offsetY,yaw,pitch);
-      room.animate(t);
+      room.animate(t,dt,low);
       renderer.render(room.scene,camera);
       return;
     }
@@ -252,19 +252,25 @@ export function createWorld(canvas,placeStudioMarkers) {
     request();
   }
   function stepZoom(direction){setZoom(targetZoom*Math.pow(1.18,direction));}
-  function isDoor(e){
-    if(inside||entering||!active)return false;
+  function targetAt(e){
+    if(entering||!active)return null;
     const p={x:2*e.clientX/width-1,y:1-2*e.clientY/height};
-    if(Math.abs(p.x-doorPos.x)*width>unit*zoom*4 || Math.abs(p.y-doorPos.y)*height>unit*zoom*4)return false;
+    if(inside){
+      ray.setFromCamera(p,camera);
+      return room.hit(ray);
+    }
+    if(Math.abs(p.x-doorPos.x)*width>unit*zoom*4 || Math.abs(p.y-doorPos.y)*height>unit*zoom*4)return null;
     ray.setFromCamera(p,camera);
     // Terrain can obscure the doorway. It is an occluder, never a navigation target.
     const first=ray.intersectObjects([door,opening,terrain],true)[0];
-    return first && (first.object.parent===door||first.object.parent===opening);
+    return first&&(first.object.parent===door||first.object.parent===opening)?'door':null;
   }
   function hover(hit){
-    if(overDoor===hit)return;
-    overDoor=!!hit;
+    if(hovered===hit)return;
+    hovered=hit;
+    overDoor=hit==='door';
     canvas.classList.toggle('over-door',overDoor);
+    canvas.dataset.hover=hit||'';
     request();
   }
   function pinchState(){
@@ -277,7 +283,7 @@ export function createWorld(canvas,placeStudioMarkers) {
     drag={x:e.clientX,y:e.clientY};
     pointers.set(e.pointerId,drag);
     turned=pointers.size>1;
-    doorPress=!turned&&isDoor(e);
+    pressed=turned?null:targetAt(e);
     if(turned)pinch=pinchState();
   };
   canvas.onpointermove=e=>{
@@ -287,7 +293,7 @@ export function createWorld(canvas,placeStudioMarkers) {
       const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
       if(!turned&&Math.abs(dx)+Math.abs(dy)<5)return;
       turned=true;
-      hover(false);
+      hover(null);
       drag={x:e.clientX,y:e.clientY};
       pointers.set(e.pointerId,drag);
       if(pointers.size>1){
@@ -298,7 +304,7 @@ export function createWorld(canvas,placeStudioMarkers) {
         setZoom(targetZoom,0,0,dx,dy);
       }else rotate(-dx/(unit*7.8*zoom),dy/(unit*14*zoom));
     } else if(e.pointerType==='mouse'){
-      hover(isDoor(e));
+      hover(targetAt(e));
       if(!prefs.matches){
         px=e.clientX/width-.5;py=e.clientY/height-.5;
       }
@@ -306,12 +312,14 @@ export function createWorld(canvas,placeStudioMarkers) {
   };
   canvas.onpointerleave=e=>{
     if(!e.relatedTarget?.closest?.('.spot'))px=py=0;
-    hover(false);
+    hover(null);
   };
   canvas.onpointerup=canvas.onpointercancel=e=>{
     if(!pointers.delete(e.pointerId))return;
-    if(e.type==='pointerup'&&!turned&&doorPress&&isDoor(e))doorButton.click();
-    doorPress=false;
+    if(e.type==='pointerup'&&!turned&&pressed&&pressed===targetAt(e)){
+      document.getElementById(pressed).click();
+    }
+    pressed=null;
     drag=pointers.values().next().value;
   };
   canvas.onwheel=e=>{
@@ -320,12 +328,17 @@ export function createWorld(canvas,placeStudioMarkers) {
     const delta=e.deltaY*(e.deltaMode===1?16:1);
     setZoom(targetZoom*Math.exp(-Math.max(-.25,Math.min(.25,delta*.0017))),e.clientX,e.clientY);
   };
-  function setRoom(value,project,lit){
+  function setRoom(value,project,lit,powered){
+    hover(null);
     inside=value;
+    windows.visible=lit;
+    editors.visible=powered;
     if(inside){
       room??=createStudio(soft,request,shadowSize);
       room.show(project);
       room.light(lit);
+      room.power(powered);
+      room.react(null);
     }
     approach=0;
     entering=false;
@@ -341,7 +354,7 @@ export function createWorld(canvas,placeStudioMarkers) {
   function approachDoor(fraction){
     entering=true;
     approach=fraction;
-    hover(false);
+    hover(null);
     request();
   }
   addEventListener('resize',size);
@@ -352,6 +365,8 @@ export function createWorld(canvas,placeStudioMarkers) {
   return {
     renderer,reset,rotate,stepZoom,setRoom,approachDoor,refresh:request,
     light(value){room?.light(value);},
+    power(value){room?.power(value);},
+    react(name){room?.react(name);request();},
     show(id){room?.show(id);},
     pause(){active=false;},resume(){active=true;size();request();}
   };

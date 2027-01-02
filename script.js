@@ -150,13 +150,6 @@
   }
   updateClock();
   setInterval(updateClock,10000);
-  const stars=$('#stars');
-  for(let i=0;i<66;i++) {
-    const star=document.createElement('i');
-    star.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*78+'%;--size:'+(1+Math.random()*1.9)+'px;animation-delay:-'+Math.random()*6+'s';
-    stars.append(star);
-  }
-
   let world,worldReady,flightActive=false;
   // Shared project links should be usable before downloading Three.js.
   function prepareWorld(){return worldReady??=initWorld();}
@@ -180,6 +173,50 @@
   let inRoom=false, changing=false, screenIndex=0, lit=true;
   const door=$('#door'),veil=$('#threshold');
   const studioLight=$('#light-switch'), back=$('#leave');
+  const powerButton=$('#pc-switch'),petButton=$('#pet-cat'),mood=$('#cat-mood');
+  let powered=true,moodTimer,previousMood,remaining=[];
+  const reactions={
+    rub:['love','love','love'],wave:['glint','love','glint'],
+    knead:['paw','paw','paw'],yawn:['z','z','love'],
+    look:['glint','glint','glint'],sleep:['z','z','z']
+  };
+  function react(name){
+    clearTimeout(moodTimer);
+    world?.react(name);
+    mood.dataset.action=name;
+    mood.innerHTML=reactions[name].map(mark=>'<i>'+(mark==='z'?'Z':icon(mark))+'</i>').join('');
+    moodTimer=setTimeout(()=>mood.replaceChildren(),2150);
+  }
+  petButton.onclick=()=>{
+    if(!inRoom||changing)return;
+    // Draw without replacement so a few taps reveal different personalities.
+    if(!remaining.length)remaining=['rub','wave','knead','yawn','look'];
+    const choices=remaining.filter(action=>action!==previousMood);
+    const name=choices[Math.floor(Math.random()*choices.length)];
+    remaining.splice(remaining.indexOf(name),1);
+    previousMood=name;
+    react(name);
+    mew(name);
+  };
+  function powerLabel(){
+    powerButton.querySelector('span').textContent=powered?t('Matikan PC','Turn off PC'):t('Nyalakan PC','Turn on PC');
+  }
+  function setPower(on){
+    powered=on;
+    home.classList.toggle('pc-off',!on);
+    powerButton.setAttribute('aria-checked',String(on));
+    powerLabel();
+    for(const el of all('.room-spots .projects,.room-spots .stack,.monitor-controls'))el.hidden=!on;
+    measureRoomButtons();
+    world?.power(on);
+    if(!world&&inRoom)zoomPoster(magnification);
+  }
+  powerButton.onclick=()=>{
+    if(!inRoom||changing)return;
+    setPower(!powered);
+    react(powered?'look':'sleep');
+    fx(powered?'boot':'off');
+  };
   // Project the three points with the same orthographic camera as the room.
   // The still image uses the default camera pose when WebGL is unavailable.
   const roomButtons=all('.room-spots .spot');
@@ -201,10 +238,28 @@
     const close=Math.min(1,Math.max(0,(zoom-1.08)/.39));
     const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
     const span=clamp(unit*1.15,34,78);
+    function project(x,y,z){
+      return [cx+unit*(x*Math.cos(yaw)-z*Math.sin(yaw)),
+        cy-unit*((y-2.43)*Math.cos(pitch)-(z*Math.cos(yaw)+x*Math.sin(yaw))*Math.sin(pitch))];
+    }
+    const [headX,headY]=project(1.59,1.65,1.79);
+    mood.style.transform='translate('+headX+'px,'+headY+'px)';
+    mood.style.fontSize=clamp(unit*.39,18,38)+'px';
+    if(!world){
+      const [x,y]=project(1.927,.67,1.5);
+      const [px,py]=project(3.86,1.1,-1.925);
+      posterTarget=e=>{
+        if(!inRoom)return null;
+        const dx=(e.clientX-px)/unit,dy=(e.clientY-py)/unit;
+        if(Math.hypot((e.clientX-x)/unit,(e.clientY-y)/(unit*.68))<1.08)return 'pet-cat';
+        if(Math.abs(dx)<.84&&Math.abs(dy+.17*dx)<1.14)return 'pc-switch';
+        return null;
+      };
+    }
     function pin(button,x,y,z,side){
+      if(button.hidden)return;
       const {w:bw,h:bh}=roomSizes.get(button);
-      const tx=cx+unit*(x*Math.cos(yaw)-z*Math.sin(yaw));
-      const ty=cy-unit*((y-2.43)*Math.cos(pitch)-(z*Math.cos(yaw)+x*Math.sin(yaw))*Math.sin(pitch));
+      const [tx,ty]=project(x,y,z);
       const name=button.dataset.open;
       // On phones keep the top pair in their own columns. Move controls
       // toward the edges as the visitor zooms in to inspect the desk.
@@ -256,7 +311,7 @@
   window.addEventListener('resize',measureRoomButtons);
 
   // Match the stationary island camera when displaying the fallback poster.
-  let magnification=1;
+  let magnification=1,posterTarget=()=>null;
   function zoomPoster(value){
     magnification=Math.max(.72,Math.min(1.52,value));
     const w=home.clientWidth,h=home.clientHeight;
@@ -297,7 +352,8 @@
     home.classList.remove('live');
     canvas.classList.remove('over-door');
     const fingers=new Map();
-    let gap=0;
+    canvas.dataset.hover='';
+    let gap=0,press;
     const distance=()=>{
       const [a,b]=fingers.values();
       return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
@@ -305,10 +361,15 @@
     canvas.onpointerdown=e=>{
       canvas.setPointerCapture(e.pointerId);
       fingers.set(e.pointerId,e);
+      press=fingers.size===1?e:null;
       if(fingers.size===2)gap=distance();
     };
     canvas.onpointermove=e=>{
-      if(!fingers.has(e.pointerId))return;
+      if(!fingers.has(e.pointerId)){
+        canvas.dataset.hover=posterTarget(e)||'';
+        return;
+      }
+      if(press&&Math.hypot(press.clientX-e.clientX,press.clientY-e.clientY)>6)press=null;
       fingers.set(e.pointerId,e);
       if(fingers.size===2){
         const d=distance();
@@ -316,7 +377,15 @@
         gap=d;
       }
     };
-    canvas.onpointerup=canvas.onpointercancel=e=>fingers.delete(e.pointerId);
+    canvas.onpointerleave=()=>{canvas.dataset.hover='';};
+    canvas.onpointerup=canvas.onpointercancel=e=>{
+      if(!fingers.delete(e.pointerId))return;
+      if(press&&e.type==='pointerup'&&e.button===0){
+        const id=posterTarget(e);
+        if(id&&id===posterTarget(press))document.getElementById(id).click();
+      }
+      press=null;
+    };
     canvas.onwheel=e=>{
       if(e.ctrlKey||e.metaKey)return;
       e.preventDefault();
@@ -348,6 +417,7 @@
     home.classList.toggle('dim',!lit);
     studioLight.setAttribute('aria-pressed',lit);
     world?.light(lit);
+    react(lit?'look':powered?'yawn':'sleep');
     fx();
   };
   function tween(duration,update){
@@ -378,7 +448,9 @@
       home.classList.toggle('inside',inRoom);
       home.classList.remove('close-up');
       if(inRoom)measureRoomButtons();
-      if(world)world.setRoom(inRoom,projects[screenIndex].id,lit);
+      mood.replaceChildren();
+      canvas.dataset.hover='';
+      if(world)world.setRoom(inRoom,projects[screenIndex].id,lit,powered);
       else zoomPoster(1);
       if(inRoom)selectScreen(screenIndex);
       await tween(motion.matches?120:640,f=>{veil.style.opacity=1-f;});
@@ -399,7 +471,7 @@
   function fx(kind='click'){
     if(!audioContext())return;
     const osc=context.createOscillator(),gain=context.createGain(), now=context.currentTime;
-    const [start,end,seconds]=({hit:[180,38,.24],get:[690,1560,.15],click:[520,280,.07],move:[360,540,.055]})[kind];
+    const [start,end,seconds]=({hit:[180,38,.24],get:[690,1560,.15],click:[520,280,.07],move:[360,540,.055],boot:[310,960,.32],off:[520,110,.26]})[kind];
     osc.type=kind==='hit'?'sawtooth':'sine';
     osc.frequency.setValueAtTime(start,now);
     osc.frequency.exponentialRampToValueAtTime(end,now+seconds);
@@ -407,6 +479,22 @@
     gain.gain.exponentialRampToValueAtTime(.0001,now+seconds);
     osc.connect(gain).connect(context.destination);
     osc.start(now); osc.stop(now+seconds);
+  }
+  // A short, rounded pitch bend through the same muted-by-default audio bus.
+  function mew(name){
+    if(!audioContext())return;
+    const voice=context.createOscillator(),volume=context.createGain();
+    const now=context.currentTime,duration=name==='yawn'?.62:.39;
+    const pitch=name==='wave'?620:name==='yawn'?370:490;
+    voice.type='triangle';
+    voice.frequency.setValueAtTime(pitch*.68,now);
+    voice.frequency.exponentialRampToValueAtTime(pitch*1.31,now+duration*.31);
+    voice.frequency.exponentialRampToValueAtTime(pitch*.74,now+duration);
+    volume.gain.setValueAtTime(0,now);
+    volume.gain.linearRampToValueAtTime(.039,now+.054);
+    volume.gain.exponentialRampToValueAtTime(.0001,now+duration);
+    voice.connect(volume).connect(context.destination);
+    voice.start(now);voice.stop(now+duration);
   }
   // One wind buffer and a pair of detuned propeller oscillators per flight.
   let engine;
@@ -487,6 +575,7 @@
     document.documentElement.lang=t('id','en');
     for(const [el,original] of localized)el.textContent=t(original,el.dataset.en);
     for(const [el,original] of labels)el.setAttribute('aria-label',t(original,el.dataset.label));
+    powerLabel();
     $('#language').textContent=t('ID','EN');
     $('#language').setAttribute('aria-label',t('Switch to English','Ganti ke Indonesia'));
     renderStatus();
@@ -532,6 +621,8 @@
       if(id==='projects'&&projectId===matches[current].id)return;
     }
     if(sections.includes(id)){
+      // Browser history and shared links can also wake the workstation.
+      if(!powered&&(id==='projects'||id==='stack'))setPower(true);
       fx();
       section=id;
       world?.pause();
